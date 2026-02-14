@@ -24,14 +24,21 @@ app.get("/backend-url", (req, res) => {
 })
 
 // for deployment ready - make the react appplication static and serve it from the backend server
-if(ENV.NODE_ENV === "production") {
-    app.use(express.static(path.join(__dirname, "../admin/dist")))  
-    app.get("/{*any}", (req, res) => {
-        res.sendFile(path.join(__dirname, "../admin", "dist", "index.html"))
-    })
+// if(ENV.NODE_ENV === "production") {
+//     app.use(express.static(path.join(__dirname, "../admin/dist")))  
+//     app.get("/{*any}", (req, res) => {
+//         res.sendFile(path.join(__dirname, "../admin", "dist", "index.html"))
+//     })
+// }
+if (ENV.NODE_ENV === "production") {
+  app.use(express.static(path.join(__dirname, "../admin/dist")));
+
+  app.get("*", (req, res) => {
+    res.sendFile(path.join(__dirname, "../admin/dist/index.html"));
+  });
 }
 
-app.listen(ENV.PORT, () => {
+app.listen(ENV.PORT, "0.0.0.0", () => {
     console.log(`server is up and running http://localhost:${ENV.PORT}`)
     connectDB();    
 })
